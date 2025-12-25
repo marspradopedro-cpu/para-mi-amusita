@@ -1,0 +1,291 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* ===============================
+   FONDO GENERAL
+================================ */
+body{
+  height:100vh;
+  background:radial-gradient(circle at top,#b30000,#5c0000);
+  overflow:hidden;
+  font-family:'Playfair Display',serif;
+}
+
+/* ===============================
+   ESTRELLAS
+================================ */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  opacity:.7;
+  animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.2}
+  to{opacity:1}
+}
+
+/* ===============================
+   NIEVE
+================================ */
+.snow{
+  position:absolute;
+  top:-20px;
+  font-size:14px;
+  color:white;
+  opacity:.9;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh)}
+}
+
+/* ===============================
+   LIBRO
+================================ */
+.book{
+  width:650px;
+  height:420px;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  perspective:2200px;
+}
+
+/* ===============================
+   CONTRAPORTADA / LOMO
+================================ */
+.book::before{
+  content:"";
+  position:absolute;
+  width:50%;
+  height:100%;
+  left:0;
+  top:0;
+  background:
+    linear-gradient(rgba(255,248,235,.95),rgba(255,248,235,.95)),
+    repeating-linear-gradient(
+      45deg,
+      rgba(212,175,55,.06) 0,
+      rgba(212,175,55,.06) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  border-right:8px double #8b5a2b;
+  box-shadow:inset -12px 0 20px rgba(0,0,0,.25);
+}
+
+/* ===============================
+   CONTENEDOR DE PÁGINAS
+================================ */
+.pages{
+  position:absolute;
+  inset:0;
+  transform-style:preserve-3d;
+}
+
+/* ===============================
+   PORTADA
+================================ */
+.cover{
+  position:absolute;
+  width:50%;
+  height:100%;
+  right:0;
+  top:0;
+
+  background:
+    linear-gradient(rgba(255,248,235,.96),rgba(255,248,235,.96)),
+    repeating-linear-gradient(
+      45deg,
+      rgba(212,175,55,.08) 0,
+      rgba(212,175,55,.08) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  color:#7a1c1c;
+  font-family:'Great Vibes',cursive;
+  font-size:60px;
+  text-align:center;
+
+  transform-origin:left;
+  backface-visibility:hidden;
+  transition:transform 1.2s ease;
+
+  border-left:6px double #8b5a2b;
+  box-shadow:0 20px 35px rgba(0,0,0,.4);
+
+  z-index:20;
+}
+
+.cover span{
+  font-size:22px;
+  font-family:'Patrick Hand',cursive;
+}
+
+/* ===============================
+   PÁGINAS
+================================ */
+.page{
+  position:absolute;
+  width:50%;
+  height:100%;
+  right:0;
+  top:0;
+  padding:20px;
+
+  background:
+    linear-gradient(rgba(255,255,255,.96),rgba(255,255,255,.96)),
+    repeating-linear-gradient(
+      45deg,
+      rgba(212,175,55,.06) 0,
+      rgba(212,175,55,.06) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+
+  transform-origin:left;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  transition:transform 1.2s ease;
+
+  border-left:6px double #8b5a2b;
+  box-shadow:0 15px 30px rgba(0,0,0,.35);
+}
+
+/* Giro real */
+.page.flipped{
+  transform:rotateY(-180deg);
+}
+
+/* ===============================
+   DECORACIÓN SUPERIOR
+================================ */
+.page::before{
+  content:"🎄 ❤️ ✨";
+  position:absolute;
+  top:8px;
+  right:12px;
+  font-size:14px;
+  opacity:.6;
+}
+
+/* ===============================
+   TEXTO
+================================ */
+.page h2{
+  font-family:'Great Vibes',cursive;
+  color:#8b3a3a;
+  text-align:center;
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.page p{
+  text-align:center;
+  font-size:15px;
+  line-height:1.55;
+  font-family:'Patrick Hand',cursive;
+  color:#4a1a1a;
+  margin-bottom:12px;
+}
+
+/* ===============================
+   IMÁGENES
+================================ */
+.photo{
+  width:100%;
+  height:210px;
+  border-radius:14px;
+  overflow:hidden;
+  border:5px solid #d4af37;
+  background:#fff;
+  box-shadow:0 6px 15px rgba(0,0,0,.3);
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* ===============================
+   CARTA FINAL
+================================ */
+.page.letter{
+  background:
+    linear-gradient(rgba(255,248,220,.96),rgba(255,248,220,.96)),
+    repeating-linear-gradient(
+      0deg,
+      rgba(139,90,43,.05) 0,
+      rgba(139,90,43,.05) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+.page.letter h2{
+  color:#6b3a1e;
+}
+
+.page.letter p{
+  color:#4b2e1a;
+  line-height:1.7;
+}
+
+/* ===============================
+   BOTONES
+================================ */
+.controls{
+  position:fixed;
+  bottom:20px;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  z-index:50;
+}
+
+button{
+  padding:10px 22px;
+  font-size:16px;
+  border-radius:20px;
+  border:none;
+  cursor:pointer;
+  background:#fff;
+  font-family:'Patrick Hand',cursive;
+}
+
+button:hover{
+  background:#ffe6e6;
+}
+
+.title-top{
+  position:absolute;
+  top:60px;
+  width:100%;
+  text-align:center;
+  font-family:'Great Vibes',cursive;
+  font-size:48px;
+  color:#fff7e6;
+  text-shadow:
+    0 0 10px rgba(255,255,255,.8),
+    0 0 20px rgba(255,0,0,.6),
+    0 0 30px rgba(255,215,0,.5);
+  pointer-events:none;
+}

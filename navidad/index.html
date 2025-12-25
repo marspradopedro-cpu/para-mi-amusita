@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Cristina ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- TEXTO FLOTANTE -->
+<div class="title-top">
+  🎄 Feliz Navidad amuu ❤️ 🎄
+</div>
+
+<!-- ESTRELLAS -->
+<script>
+for(let i=0;i<60;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'vw';
+  s.style.top=Math.random()*100+'vh';
+  document.body.appendChild(s);
+}
+</script>
+
+<!-- NIEVE -->
+<script>
+for(let i=0;i<45;i++){
+  const n=document.createElement('div');
+  n.className='snow';
+  n.innerHTML='❄';
+  n.style.left=Math.random()*100+'vw';
+  n.style.animationDuration=3+Math.random()*5+'s';
+  document.body.appendChild(n);
+}
+</script>
+
+<div class="book">
+
+  <!-- PORTADA -->
+  <div class="cover" id="cover">
+    Cristina ❤️
+    <span>Para ti, con amor</span>
+  </div>
+
+  <!-- PÁGINAS -->
+  <div class="pages">
+
+    <div class="page">
+      <h2>✨ Nuestro inicio ✨</h2>
+      <p>Todo comenzó de una forma sencilla pero especial. Desde ese primer momento algo bonito empezó a crecer contigo.</p>
+      <div class="photo"><img src="img/foto1.jpg"></div>
+    </div>
+
+    <div class="page">
+      <h2>❤️ Momentos ❤️</h2>
+      <p>Cada instante a tu lado se volvió importante. Risas, miradas y abrazos que siempre recordaré.</p>
+      <div class="photo"><img src="img/foto2.jpg"></div>
+    </div>
+
+    <div class="page">
+      <h2>🎄 Navidad 🎄</h2>
+      <p>La Navidad contigo se siente diferente, más cálida y más llena de amor.</p>
+      <div class="photo"><img src="img/foto3.jpg"></div>
+    </div>
+
+    <div class="page">
+      <h2>✨ Recuerdos ✨</h2>
+      <p>Cada recuerdo vive guardado en mi corazón. Gracias por llenar mis días de felicidad.</p>
+      <div class="photo"><img src="img/foto4.jpg"></div>
+    </div>
+
+    <div class="page">
+      <h2>💖 Sonrisas 💖</h2>
+      <p>Tu sonrisa tiene el poder de cambiarlo todo. Verte feliz me llena el alma.</p>
+      <div class="photo"><img src="img/foto5.jpg"></div>
+    </div>
+
+    <div class="page">
+      <h2>🌟 Aventuras 🌟</h2>
+      <p>No importa el lugar ni el momento, mientras sea contigo todo es especial.</p>
+      <div class="photo"><img src="img/foto6.jpg"></div>
+    </div>
+
+    <div class="page">
+      <h2>🎁 Detalles 🎁</h2>
+      <p>Los pequeños detalles son los que más significan. Gracias por cada uno de ellos.</p>
+      <div class="photo"><img src="img/foto7.jpg"></div>
+    </div>
+
+    <div class="page">
+      <h2>✨ Juntos ✨</h2>
+      <p>Me gusta pensar en todo lo que aún nos queda por vivir y compartir juntos.</p>
+      <div class="photo"><img src="img/foto8.jpg"></div>
+    </div>
+
+    <div class="page">
+      <h2>❤️ Para siempre ❤️</h2>
+      <p>Nuestra historia no termina aquí. Gracias por ser tú, Cristina.</p>
+      <div class="photo"><img src="img/foto9.jpg"></div>
+    </div>
+
+    <!-- CARTA FINAL -->
+    <div class="page letter">
+      <h2>💌 Para ti 💌</h2>
+
+      <p>
+        Gracias por todo lo que hemos vivido juntos.
+        Cada momento, cada risa y cada abrazo han dejado
+        una huella profunda en mi corazón.
+      </p>
+
+      <p>
+        Contigo aprendí que el amor se construye día a día,
+        con paciencia, comprensión y mucho cariño.
+      </p>
+
+      <p>
+        Este libro guarda solo una parte de todo lo que siento,
+        pero mi corazón guarda muchísimo más.
+      </p>
+
+      <p class="signature">
+        Con mucho cariño,<br>
+        siempre yo ❤️
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTONES -->
+<div class="controls">
+  <button onclick="prev()">⬅ Anterior</button>
+  <button onclick="next()">Siguiente ➡</button>
+</div>
+
+<!-- JS -->
+<script>
+const cover = document.getElementById('cover');
+const pages = [...document.querySelectorAll('.page')];
+let current = -2;
+
+pages.forEach((p,i)=>p.style.zIndex = pages.length - i);
+
+function update(){
+  if(current < -1){
+    cover.style.display = 'flex';
+    cover.style.transform = 'rotateY(0deg)';
+  } else if(current === -1){
+    cover.style.transform = 'rotateY(-180deg)';
+  } else {
+    cover.style.display = 'none';
+  }
+
+  pages.forEach((p,i)=>{
+    p.classList.toggle('flipped', i < current);
+  });
+}
+
+function next(){
+  if(current < pages.length){
+    current++;
+    update();
+  }
+}
+
+function prev(){
+  if(current > -2){
+    current--;
+    update();
+  }
+}
+
+update();
+</script>
+
+</body>
+</html>
